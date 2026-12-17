@@ -2,11 +2,11 @@ use infs_skorzynskik;
 
 -- zad 1
 
-select c.FULL_NAME, a.STREET, length(a.STREET), left(a.STREET, 5)
+select c.FULL_NAME, a.STREET, char_length(a.STREET), left(a.STREET, 5)
 from client_address a, customer c
 where a.CLIENT_ID = c.CLIENT_ID;
 
-select c.SHORT_NAME, a.STREET, length(a.STREET), left(a.STREET, 5), t.ADDRESS_TYPE_NAME
+select c.SHORT_NAME, a.STREET, char_length(a.STREET), left(a.STREET, 5), t.ADDRESS_TYPE_NAME
 from customer c
 left join client_address a on c.CLIENT_ID = a.CLIENT_ID
 left join address_type t on a.ADDRESS_TYPE = t.ADDRESS_TYPE_ID;
@@ -71,7 +71,7 @@ select *,
 	concat(
 		left(lower(FIRST_NAME), 3),
 		right(upper(LAST_NAME), 4),
-        length(FIRST_NAME) + length(LAST_NAME)
+        char_length(FIRST_NAME) + char_length(LAST_NAME)
     ) haslo
 from employee;
 
